@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Smart Campus Navigator</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Mobile Toggle Button (Only visible on small screens) -->
+    <button id="mobile-toggle-btn" class="map-fab elevation-2 mobile-only"><span
+            class="material-symbols-outlined">menu</span></button>
+
+    <!-- Main Navigation/Search Drawer -->
+    <div id="side-panel" class="side-panel">
+
+        <!-- Search Header (Glassmorphic) -->
+        <div class="search-container glass-panel elevation-1">
+            <div class="search-box">
+                <span class="material-symbols-outlined search-icon desktop-only">menu</span>
+                <input type="text" id="global-search" placeholder="Search campus..." autocomplete="off">
+                <span class="material-symbols-outlined search-mic">mic</span>
+                <div id="search-results" class="autocomplete-results elevation-2 glass-panel"></div>
+            </div>
+
+            <!-- Filter Chips -->
+            <div class="filter-chips">
+                <button class="chip" data-filter="Cafeteria"><span
+                        class="material-symbols-outlined text-red">restaurant</span> Cafeteria</button>
+                <button class="chip" data-filter="Library"><span
+                        class="material-symbols-outlined text-blue">local_library</span> Library</button>
+                <button class="chip" data-filter="Hostel"><span
+                        class="material-symbols-outlined text-yellow">hotel</span> Hostel</button>
+                <button class="chip" data-filter="Lab"><span class="material-symbols-outlined text-green">science</span>
+                    Lab</button>
+            </div>
+        </div>
+
+        <!-- Directions Builder (Glassmorphic) -->
+        <div id="directions-panel" class="directions-panel hidden elevation-2 glass-panel-blue">
+            <div class="directions-header">
+                <button class="icon-btn" onclick="closeDirections()"><span
+                        class="material-symbols-outlined text-white">arrow_back</span></button>
+                <div class="transport-modes">
+                    <button class="mode-btn active"><span
+                            class="material-symbols-outlined">directions_walk</span></button>
+                    <button class="mode-btn"><span class="material-symbols-outlined">accessible</span></button>
+                </div>
+            </div>
+
+            <div class="route-inputs-container glass-panel">
+                <div class="route-nodes">
+                    <span class="material-symbols-outlined node-start">radio_button_unchecked</span>
+                    <div class="node-line"></div>
+                    <span class="material-symbols-outlined node-end">location_on</span>
+                </div>
+
+                <div class="input-stack">
+                    <div class="input-wrapper">
+                        <input type="text" id="start-location" placeholder="Choose starting point...">
+                        <button class="icon-btn clear-btn" onclick="clearInput('start')"><span
+                                class="material-symbols-outlined">close</span></button>
+                        <div id="start-dropdown" class="autocomplete-results elevation-2 glass-panel"></div>
+                    </div>
+                    <div class="input-divider"></div>
+                    <div class="input-wrapper">
+                        <input type="text" id="end-location" placeholder="Choose destination...">
+                        <button class="icon-btn clear-btn" onclick="clearInput('end')"><span
+                                class="material-symbols-outlined">close</span></button>
+                        <div id="end-dropdown" class="autocomplete-results elevation-2 glass-panel"></div>
+                    </div>
+                </div>
+
+                <button class="icon-btn swap-btn" onclick="swapLocations()"><span
+                        class="material-symbols-outlined">swap_vert</span></button>
+            </div>
+
+            <button id="find-route-btn" class="google-btn primary-btn mt-3"
+                style="margin: 12px; width: calc(100% - 24px); justify-content: center;">
+                <span class="material-symbols-outlined">directions</span> Get Directions
+            </button>
+        </div>
+
+        <!-- Routing Output Card -->
+        <div id="route-info" class="route-info-card hidden elevation-1 glass-panel">
+            <div class="route-summary">
+                <div class="time-dist">
+                    <h2 id="route-time" class="time-text">0 min</h2>
+                    <span id="route-dist" class="dist-text">(0 meters)</span>
+                </div>
+                <p class="route-desc">Via fastest walking route</p>
+            </div>
+            <div class="route-card-actions">
+                <button id="start-nav-btn" class="google-fab-extended primary">
+                    <span class="material-symbols-outlined">navigation</span> Start Navigation
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Building Details Bottom Sheet (Mobile) / Card (Desktop) -->
+    <div id="building-details" class="building-sheet hidden elevation-3 glass-panel">
+        <div class="drag-handle mobile-only"></div>
+        <button class="icon-btn close-sheet-btn" onclick="closeBuildingCard()"><span
+                class="material-symbols-outlined">close</span></button>
+
+        <div class="sheet-header">
+            <h2 id="card-title">Building Name</h2>
+            <div class="rating-strip">
+                <span id="card-type" class="type-text badge-primary">Type</span>
+                <span class="dot">•</span>
+                <span class="rating">4.8</span>
+                <span class="stars">★★★★★</span>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <button class="action-circle" onclick="setAsRouteEnd()">
+                <div class="circle-btn bg-blue"><span class="material-symbols-outlined text-white">directions</span>
+                </div>
+                <span>Directions</span>
+            </button>
+            <button class="action-circle" onclick="setAsRouteStart()">
+                <div class="circle-btn"><span class="material-symbols-outlined">my_location</span></div>
+                <span>Start Here</span>
+            </button>
+        </div>
+
+        <div class="sheet-body">
+            <div class="info-row">
+                <span class="material-symbols-outlined">info</span>
+                <div id="card-facilities" class="facilities-text">Facilities list here</div>
+            </div>
+            <div class="info-row">
+                <span class="material-symbols-outlined">group</span>
+                <div>Live Busyness: <strong id="card-crowd" class="text-success">Low</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Action Buttons (Right Side) -->
+    <div class="map-action-stack">
+        <button class="map-fab elevation-2 glass-panel current-loc-btn" id="locate-me" title="Your location"><span
+                class="material-symbols-outlined">my_location</span></button>
+        <button class="map-fab elevation-2 glass-panel" id="reset-view" title="Reset View"><span
+                class="material-symbols-outlined">zoom_out_map</span></button>
+
+        <div id="zoom-container" class="zoom-stack elevation-2 glass-panel"></div>
+    </div>
+
+    <!-- Live Navigation Overlay -->
+    <div id="live-nav-overlay" class="live-nav-overlay hidden">
+        <div class="nav-hud-top elevation-3 glass-panel-green">
+            <div class="turn-icon"><span class="material-symbols-outlined"
+                    style="font-size: 40px; color: white;">turn_right</span></div>
+            <div class="turn-text">
+                <h1 id="live-instruction">Head towards destination</h1>
+            </div>
+        </div>
+
+        <div class="nav-hud-bottom elevation-3 glass-panel">
+            <div class="trip-stats">
+                <h2 id="live-time-left" class="time-success">-- min</h2>
+                <span id="live-dist-left" class="dist-muted">-- meters</span>
+            </div>
+            <button class="fab-danger elevation-2" onclick="cancelNavigation()"><span
+                    class="material-symbols-outlined">close</span></button>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>

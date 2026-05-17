@@ -1,0 +1,10 @@
+{
+  "graph": {
+    "CSE": {"AIML": 1},
+    "AIML": {"CSE": 1, "CAI": 1},
+    "CAI": {"AIML": 1, "ECE": 1},
+    "ECE": {"CAI": 1},
+    "IT": {"CSE": 1},
+    "LIB": {"CSE": 2, "ECE": 2}
+  }
+}

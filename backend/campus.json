@@ -1,0 +1,235 @@
+{
+  "buildings": {
+    "G1": {
+      "name": "Main Gate",
+      "type": "Gate",
+      "facilities": [
+        "Security Check"
+      ],
+      "floors": 1,
+      "coordinates": {
+        "x": 30,
+        "y": 500
+      }
+    },
+    "B5": {
+      "name": "Security Office",
+      "type": "Security",
+      "facilities": [
+        "First Aid",
+        "Lost and Found"
+      ],
+      "floors": 1,
+      "coordinates": {
+        "x": 120,
+        "y": 500
+      }
+    },
+    "B1": {
+      "name": "Main Library",
+      "type": "Library",
+      "facilities": [
+        "Restroom",
+        "Drinking Water",
+        "Study Rooms"
+      ],
+      "floors": 4,
+      "coordinates": {
+        "x": 310,
+        "y": 175
+      }
+    },
+    "B8": {
+      "name": "Underground Parking",
+      "type": "Parking",
+      "facilities": [
+        "Elevator"
+      ],
+      "floors": 2,
+      "coordinates": {
+        "x": 500,
+        "y": 130
+      }
+    },
+    "B2": {
+      "name": "Computer Science Lab",
+      "type": "Lab",
+      "facilities": [
+        "Restroom",
+        "Vending Machine"
+      ],
+      "floors": 3,
+      "coordinates": {
+        "x": 770,
+        "y": 240
+      }
+    },
+    "B3": {
+      "name": "Central Cafeteria",
+      "type": "Cafeteria",
+      "facilities": [
+        "Restroom",
+        "Food"
+      ],
+      "floors": 2,
+      "coordinates": {
+        "x": 500,
+        "y": 500
+      }
+    },
+    "B6": {
+      "name": "Main Auditorium",
+      "type": "Auditorium",
+      "facilities": [
+        "Restroom"
+      ],
+      "floors": 2,
+      "coordinates": {
+        "x": 740,
+        "y": 500
+      }
+    },
+    "B4": {
+      "name": "Boys Hostel A",
+      "type": "Hostel",
+      "facilities": [
+        "Restroom",
+        "Food",
+        "Laundry"
+      ],
+      "floors": 5,
+      "coordinates": {
+        "x": 300,
+        "y": 760
+      }
+    },
+    "B7": {
+      "name": "Campus Hospital",
+      "type": "Medical",
+      "facilities": [
+        "Emergency",
+        "Pharmacy",
+        "Restroom"
+      ],
+      "floors": 3,
+      "coordinates": {
+        "x": 825,
+        "y": 825
+      }
+    }
+  },
+  "connections": [
+    {
+      "from": "G1",
+      "to": "B5",
+      "weight": 90.0,
+      "covered": true,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B5",
+      "to": "B1",
+      "weight": 376.0,
+      "covered": false,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B1",
+      "to": "B8",
+      "weight": 195.0,
+      "covered": true,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B8",
+      "to": "B2",
+      "weight": 291.0,
+      "covered": false,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B2",
+      "to": "B6",
+      "weight": 261.0,
+      "covered": true,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B5",
+      "to": "B3",
+      "weight": 380.0,
+      "covered": false,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B1",
+      "to": "B3",
+      "weight": 375.0,
+      "covered": true,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B8",
+      "to": "B3",
+      "weight": 370.0,
+      "covered": true,
+      "accessible": false,
+      "isolated": false
+    },
+    {
+      "from": "B3",
+      "to": "B6",
+      "weight": 240.0,
+      "covered": false,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B3",
+      "to": "B4",
+      "weight": 328.0,
+      "covered": false,
+      "accessible": true,
+      "isolated": true
+    },
+    {
+      "from": "B5",
+      "to": "B4",
+      "weight": 315.0,
+      "covered": false,
+      "accessible": true,
+      "isolated": true
+    },
+    {
+      "from": "B4",
+      "to": "B7",
+      "weight": 529.0,
+      "covered": true,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B3",
+      "to": "B7",
+      "weight": 456.0,
+      "covered": false,
+      "accessible": true,
+      "isolated": false
+    },
+    {
+      "from": "B6",
+      "to": "B7",
+      "weight": 335.0,
+      "covered": false,
+      "accessible": true,
+      "isolated": false
+    }
+  ]
+}
